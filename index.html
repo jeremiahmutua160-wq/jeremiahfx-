@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeremiah FX | Discipline & Price Action</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b0e14',
+                        surface: '#151a23',
+                        surfaceHover: '#1c2331',
+                        bullish: '#10b981',
+                        gold: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Minimal Styles for Grid Background & Animations -->
+    <style>
+        body {
+            background-color: #0b0e14;
+            color: #f8fafc;
+        }
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
+        }
+        .glow-gold {
+            box-shadow: 0 0 40px -10px rgba(245, 158, 11, 0.2);
+        }
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-bullish/30 selection:text-bullish overflow-x-hidden">
+
+    <!-- 1. NAVIGATION BAR -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo with Candlestick Accent -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="flex items-end gap-1 h-8 w-8 p-1.5 rounded-lg bg-surface border border-white/10 group-hover:border-bullish/50 transition-colors">
+                        <span class="w-1.5 h-3 bg-rose-500 rounded-sm"></span>
+                        <span class="w-1.5 h-5 bg-bullish rounded-sm"></span>
+                        <span class="w-1.5 h-4 bg-gold rounded-sm"></span>
+                    </div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-white">
+                        JEREMIAH <span class="text-bullish">FX</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#strategy" class="hover:text-white transition-colors">Strategy</a>
+                    <a href="#calculator" class="hover:text-white transition-colors">Signals & Tools</a>
+                    <a href="#sessions" class="hover:text-white transition-colors">Sessions</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bullish hover:bg-emerald-400 text-obsidian font-semibold text-sm transition-all shadow-lg shadow-bullish/20">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        Join Telegram
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-surface border border-white/10 text-slate-300 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#about" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white font-medium">About</a>
+            <a href="#strategy" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white font-medium">Strategy</a>
+            <a href="#calculator" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white font-medium">Signals & Tools</a>
+            <a href="#sessions" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white font-medium">Market Sessions</a>
+            <a href="#contact" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white font-medium">Contact</a>
+            <a href="#contact" class="mt-4 flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-bullish text-obsidian font-semibold">
+                Join Telegram Community
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 bg-grid-pattern overflow-hidden">
+        <!-- Ambient Gradient Orbs -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-bullish/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface border border-white/10 text-xs sm:text-sm font-medium text-slate-300 mb-8">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-bullish opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-bullish"></span>
+                </span>
+                Forex &bull; Gold (XAUUSD) &bull; Synthetic Indices
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-white max-w-4xl mx-auto leading-[1.1]">
+                Master the Markets with <span class="text-transparent bg-clip-text bg-gradient-to-r from-bullish via-emerald-300 to-gold">Discipline & Price Action</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Clean market structure, high-probability chart breakdowns, and strict risk management designed to help traders execute with clarity and confidence.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#strategy" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-bullish hover:bg-emerald-400 text-obsidian font-bold text-base transition-all glow-emerald flex items-center justify-center gap-2">
+                    View Strategy
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </a>
+                <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-surface hover:bg-surfaceHover border border-white/10 hover:border-gold/40 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    Interactive Lot Calculator
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STATS / FOCUS BAR -->
+    <section id="about" class="py-8 border-y border-white/5 bg-surface/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="p-5 rounded-2xl bg-surface border border-white/5 text-center hover:border-bullish/30 transition-colors">
+                    <div class="text-bullish font-display font-bold text-xl sm:text-2xl mb-1">Price Action</div>
+                    <div class="text-xs sm:text-sm text-slate-400">Clean Naked Charts</div>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface border border-white/5 text-center hover:border-gold/30 transition-colors">
+                    <div class="text-gold font-display font-bold text-xl sm:text-2xl mb-1">Synthetic Indices</div>
+                    <div class="text-xs sm:text-sm text-slate-400">24/7 Market Opportunities</div>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface border border-white/5 text-center hover:border-bullish/30 transition-colors">
+                    <div class="text-white font-display font-bold text-xl sm:text-2xl mb-1">1% – 2% Rule</div>
+                    <div class="text-xs sm:text-sm text-slate-400">Strict Risk Management</div>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface border border-white/5 text-center hover:border-gold/30 transition-colors">
+                    <div class="text-bullish font-display font-bold text-xl sm:text-2xl mb-1">Daily Outlook</div>
+                    <div class="text-xs sm:text-sm text-slate-400">Structured Chart Breakdowns</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT / APPROACH SECTION (3 Core Pillars) -->
+    <section id="strategy" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold font-semibold text-xs uppercase tracking-widest">Trading Methodology</span>
+                <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl text-white">Three Pillars of Consistency</h2>
+                <p class="mt-4 text-slate-400">Profitable trading isn't about chasing indicators—it's about reading structure, protecting capital, and mastering your emotions.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Pillar 1 -->
+                <div class="p-8 rounded-2xl bg-surface border border-white/5 hover:border-bullish/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-bullish/10 text-bullish flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Pure Price Action</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Reading raw market structure, key support & resistance levels, liquidity sweeps, and break-of-structure setups without lagging indicator clutter.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="p-8 rounded-2xl bg-surface border border-white/5 hover:border-gold/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/10 text-gold flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Strict Risk Management</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Every setup starts with defining maximum risk. Using calculated lot sizes, fixed stop losses, and asymmetric risk-to-reward ratios (1:2 or higher).
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="p-8 rounded-2xl bg-surface border border-white/5 hover:border-bullish/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-bullish/10 text-bullish flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Psychology & Discipline</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Eliminating FOMO and revenge trading through journaling, waiting patiently for A+ confirmations, and trusting the statistical edge over time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE POSITION SIZE / LOT CALCULATOR TOOL -->
+    <section id="calculator" class="py-20 lg:py-28 bg-surface/30 border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-bullish font-semibold text-xs uppercase tracking-widest">Free Trading Utility</span>
+                <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl text-white">Interactive Lot Size Calculator</h2>
+                <p class="mt-3 text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
+                    Protect your account before you enter. Calculate your exact risk amount and recommended lot size in seconds.
+                </p>
+            </div>
+
+            <div class="rounded-3xl bg-surface border border-white/10 overflow-hidden shadow-2xl">
+                <div class="grid md:grid-cols-12">
+                    <!-- Inputs Column -->
+                    <div class="md:col-span-7 p-6 sm:p-8 space-y-6">
+                        <div>
+                            <label for="calc-pair" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Instrument / Pair Type</label>
+                            <select id="calc-pair" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white focus:outline-none focus:border-bullish transition-colors">
+                                <option value="forex">Standard Forex (EUR/USD, GBP/USD - $10/pip)</option>
+                                <option value="gold">Gold (XAU/USD - $10/pip per standard lot)</option>
+                                <option value="synthetics">Synthetic Indices (Deriv/Standard Point Basis - $1/pt)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="calc-balance" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Account Balance (USD)</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">$</span>
+                                    <input type="number" id="calc-balance" value="500" min="1" step="any" class="w-full pl-9 pr-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white font-semibold focus:outline-none focus:border-bullish transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="calc-risk" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Risk Percentage (%)</label>
+                                <div class="relative">
+                                    <input type="number" id="calc-risk" value="2" min="0.1" max="100" step="0.1" class="w-full pl-4 pr-9 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white font-semibold focus:outline-none focus:border-bullish transition-colors">
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="calc-sl" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Stop Loss (<span id="sl-unit-label">Pips</span>)</label>
+                            <input type="number" id="calc-sl" value="20" min="1" step="any" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white font-semibold focus:outline-none focus:border-bullish transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Results Column -->
+                    <div class="md:col-span-5 bg-obsidian/60 p-6 sm:p-8 border-t md:border-t-0 md:border-l border-white/10 flex flex-col justify-center">
+                        <div class="space-y-6">
+                            <div class="p-5 rounded-2xl bg-surface border border-white/5">
+                                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Recommended Lot Size</div>
+                                <div id="result-lot" class="font-display font-extrabold text-4xl sm:text-5xl text-bullish">0.05</div>
+                                <div class="text-xs text-slate-500 mt-1">Standard Lots</div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl bg-surface border border-white/5">
+                                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Risk Amount</div>
+                                    <div id="result-risk-usd" class="font-display font-bold text-xl text-gold">$10.00</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-surface border border-white/5">
+                                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Value per Pip/Pt</div>
+                                    <div id="result-pip-val" class="font-display font-bold text-xl text-white">$0.50</div>
+                                </div>
+                            </div>
+
+                            <p id="calc-warning" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl p-3">
+                                Note: Calculated lot size is very small. Consider using a Cent account or widening your risk tolerance slightly.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. MARKET SESSIONS (EAT - East Africa Time) & RISK DISCLAIMER -->
+    <section id="sessions" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-gold font-semibold text-xs uppercase tracking-widest">Timing Your Entries</span>
+                    <h2 class="mt-2 font-display font-bold text-3xl text-white">Global Market Sessions (EAT)</h2>
+                </div>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface border border-white/10 text-sm text-slate-300">
+                    <svg class="w-4 h-4 text-bullish" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Nairobi / EAT: <span id="eat-clock" class="font-mono font-bold text-white">--:--:--</span>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Sydney -->
+                <div class="session-card p-6 rounded-2xl bg-surface border border-white/5" data-open="0" data-close="9">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display font-bold text-lg text-white">Sydney</span>
+                        <span class="status-badge px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-slate-400">Closed</span>
+                    </div>
+                    <div class="text-sm text-slate-400">12:00 AM – 09:00 AM EAT</div>
+                    <div class="mt-3 text-xs text-slate-500">AUD & NZD focus</div>
+                </div>
+
+                <!-- Asian (Tokyo) -->
+                <div class="session-card p-6 rounded-2xl bg-surface border border-white/5" data-open="3" data-close="12">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display font-bold text-lg text-white">Asian (Tokyo)</span>
+                        <span class="status-badge px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-slate-400">Closed</span>
+                    </div>
+                    <div class="text-sm text-slate-400">03:00 AM – 12:00 PM EAT</div>
+                    <div class="mt-3 text-xs text-slate-500">JPY pairs & range building</div>
+                </div>
+
+                <!-- London -->
+                <div class="session-card p-6 rounded-2xl bg-surface border border-white/5" data-open="10" data-close="19">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display font-bold text-lg text-white">London</span>
+                        <span class="status-badge px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-slate-400">Closed</span>
+                    </div>
+                    <div class="text-sm text-slate-400">10:00 AM – 07:00 PM EAT</div>
+                    <div class="mt-3 text-xs text-bullish/80">High liquidity & breakouts</div>
+                </div>
+
+                <!-- New York -->
+                <div class="session-card p-6 rounded-2xl bg-surface border border-white/5" data-open="15" data-close="24">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display font-bold text-lg text-white">New York</span>
+                        <span class="status-badge px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-slate-400">Closed</span>
+                    </div>
+                    <div class="text-sm text-slate-400">03:00 PM – 12:00 AM EAT</div>
+                    <div class="mt-3 text-xs text-gold/80">Peak volume & Gold moves</div>
+                </div>
+            </div>
+
+            <!-- Risk Disclaimer Box -->
+            <div class="mt-14 p-6 rounded-2xl bg-gold/5 border border-gold/20 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="p-3 rounded-xl bg-gold/10 text-gold shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <strong class="text-gold">Risk Disclaimer:</strong> Trading Forex, Gold, and Synthetic Indices on margin carries a high level of risk and may not be suitable for all investors. All chart breakdowns, calculators, and materials shared by <strong>Jeremiah FX</strong> are strictly for educational and informational purposes only and do not constitute financial advice.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT / SOCIAL HUB & FOOTER -->
+    <footer id="contact" class="pt-20 pb-12 bg-surface/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/5">
+                <!-- Social Hub -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-bullish font-semibold text-xs uppercase tracking-widest">Connect With Me</span>
+                        <h2 class="mt-2 font-display font-bold text-3xl text-white">Join the Community</h2>
+                        <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+                            Follow daily setups, live chart markups, and trading discipline tips across my official channels.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3.5">
+                        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-obsidian border border-white/5 hover:border-bullish/50 transition-all group">
+                            <span class="w-9 h-9 rounded-lg bg-bullish/10 text-bullish flex items-center justify-center font-bold text-sm group-hover:bg-bullish group-hover:text-obsidian transition-colors">TG</span>
+                            <div>
+                                <div class="text-sm font-semibold text-white">Telegram</div>
+                                <div class="text-[11px] text-slate-500">Free Channel</div>
+                            </div>
+                        </a>
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-obsidian border border-white/5 hover:border-white/30 transition-all group">
+                            <span class="w-9 h-9 rounded-lg bg-white/10 text-white flex items-center justify-center font-bold text-sm group-hover:bg-white group-hover:text-obsidian transition-colors">TT</span>
+                            <div>
+                                <div class="text-sm font-semibold text-white">TikTok</div>
+                                <div class="text-[11px] text-slate-500">Daily Recaps</div>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-obsidian border border-white/5 hover:border-gold/50 transition-all group">
+                            <span class="w-9 h-9 rounded-lg bg-gold/10 text-gold flex items-center justify-center font-bold text-sm group-hover:bg-gold group-hover:text-obsidian transition-colors">IG</span>
+                            <div>
+                                <div class="text-sm font-semibold text-white">Instagram</div>
+                                <div class="text-[11px] text-slate-500">Chart Setups</div>
+                            </div>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-obsidian border border-white/5 hover:border-rose-500/50 transition-all group">
+                            <span class="w-9 h-9 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center font-bold text-sm group-hover:bg-rose-500 group-hover:text-white transition-colors">YT</span>
+                            <div>
+                                <div class="text-sm font-semibold text-white">YouTube</div>
+                                <div class="text-[11px] text-slate-500">Full Lessons</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="p-6 sm:p-8 rounded-3xl bg-obsidian border border-white/10">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Send a Message</h3>
+                        <p class="text-sm text-slate-400 mb-6">Questions about mentorship, partnerships, or chart breakdowns? Reach out directly.</p>
+
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-medium text-slate-400 mb-1.5">Your Name</label>
+                                    <input type="text" id="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-surface border border-white/10 text-white text-sm focus:outline-none focus:border-bullish transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-medium text-slate-400 mb-1.5">Email Address</label>
+                                    <input type="email" id="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-surface border border-white/10 text-white text-sm focus:outline-none focus:border-bullish transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-medium text-slate-400 mb-1.5">Message</label>
+                                <textarea id="message" rows="4" required placeholder="How can I help you?" class="w-full px-4 py-3 rounded-xl bg-surface border border-white/10 text-white text-sm focus:outline-none focus:border-bullish transition-colors resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-bullish hover:bg-emerald-400 text-obsidian font-bold text-sm transition-all">
+                                Send Message
+                            </button>
+                        </form>
+
+                        <!-- Inline Success Confirmation (No alert()) -->
+                        <div id="form-success" class="hidden mt-5 p-4 rounded-xl bg-bullish/10 border border-bullish/30 text-bullish text-sm font-medium flex items-center gap-3">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span>Thank you! Your message has been received. Jeremiah FX will get back to you soon.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div>&copy; <span id="year">2026</span> <strong class="text-slate-300">Jeremiah FX</strong>. All rights reserved.</div>
+                <div>Built for disciplined traders worldwide.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE LOGIC -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Interactive Lot Size Calculator
+        const pairSelect = document.getElementById('calc-pair');
+        const balanceInput = document.getElementById('calc-balance');
+        const riskInput = document.getElementById('calc-risk');
+        const slInput = document.getElementById('calc-sl');
+        const slUnitLabel = document.getElementById('sl-unit-label');
+
+        const resultLot = document.getElementById('result-lot');
+        const resultRiskUsd = document.getElementById('result-risk-usd');
+        const resultPipVal = document.getElementById('result-pip-val');
+        const calcWarning = document.getElementById('calc-warning');
+
+        function calculateLotSize() {
+            const pairType = pairSelect.value;
+            const balance = parseFloat(balanceInput.value) || 0;
+            const riskPct = parseFloat(riskInput.value) || 0;
+            const stopLoss = parseFloat(slInput.value) || 0;
+
+            // Update unit label for Synthetics vs Forex/Gold
+            slUnitLabel.textContent = pairType === 'synthetics' ? 'Points' : 'Pips';
+
+            if (balance <= 0 || riskPct <= 0 || stopLoss <= 0) {
+                resultLot.textContent = '0.00';
+                resultRiskUsd.textContent = '$0.00';
+                resultPipVal.textContent = '$0.00';
+                calcWarning.classList.add('hidden');
+                return;
+            }
+
+            const riskAmount = balance * (riskPct / 100);
+            const valuePerPip = riskAmount / stopLoss;
+
+            // Standard lot pip/point multiplier
+            // Forex/Gold standard lot = $10 per pip; Synthetics simplified = $1 per point
+            const standardPipValue = pairType === 'synthetics' ? 1 : 10;
+            const lotSize = valuePerPip / standardPipValue;
+
+            resultRiskUsd.textContent = '$' + riskAmount.toFixed(2);
+            resultPipVal.textContent = '$' + valuePerPip.toFixed(2);
+            resultLot.textContent = lotSize.toFixed(2);
+
+            if (lotSize < 0.01) {
+                calcWarning.classList.remove('hidden');
+            } else {
+                calcWarning.classList.add('hidden');
+            }
+        }
+
+        [pairSelect, balanceInput, riskInput, slInput].forEach(el => {
+            el.addEventListener('input', calculateLotSize);
+            el.addEventListener('change', calculateLotSize);
+        });
+        calculateLotSize();
+
+        // 3. Live EAT Clock & Market Session Status Indicator
+        const eatClock = document.getElementById('eat-clock');
+        const sessionCards = document.querySelectorAll('.session-card');
+
+        function updateSessions() {
+            const now = new Date();
+            // Convert current time to East Africa Time (UTC+3)
+            const utcHours = now.getUTCHours();
+            const eatHours = (utcHours + 3) % 24;
+
+            eatClock.textContent = now.toLocaleTimeString('en-KE', {
+                timeZone: 'Africa/Nairobi',
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            sessionCards.forEach(card => {
+                const open = parseInt(card.dataset.open, 10);
+                const close = parseInt(card.dataset.close, 10);
+                const badge = card.querySelector('.status-badge');
+
+                const isOpen = eatHours >= open && eatHours < close;
+
+                if (isOpen) {
+                    card.classList.add('border-bullish/40');
+                    card.classList.remove('border-white/5');
+                    badge.textContent = 'Open';
+                    badge.className = 'status-badge px-2.5 py-1 rounded-full text-[11px] font-semibold bg-bullish/15 text-bullish';
+                } else {
+                    card.classList.remove('border-bullish/40');
+                    card.classList.add('border-white/5');
+                    badge.textContent = 'Closed';
+                    badge.className = 'status-badge px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-slate-400';
+                }
+            });
+        }
+        updateSessions();
+        setInterval(updateSessions, 1000);
+
+        // 4. Contact Form Handler (No alert())
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 6000);
+        });
+
+        // Update year dynamically
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
