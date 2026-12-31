@@ -472,13 +472,10 @@ Create an Account
 <button id="deposit1" disabled style="width:100%;padding:15px;background:grey;color:white;border:none;border-radius:10px;font-weight:bold;">
 Open Trading Account & Deposit
 </button>
-
-<br><br>
-
-<button id="deposit2" disabled style="width:100%;padding:15px;background:grey;color:white;border:none;border-radius:10px;font-weight:bold;">
+<button id="deposit2" disabled style="width:100%;padding:15px;background:#ffeb00;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:10px">
 Open Exness Account & Deposit
 </button>
-
+<style>#deposit1:disabled,#deposit2:disabled{background:#374151!important;color:#9ca3af!important;opacity:.6;cursor:not-allowed}</style><script>function checkForm(){var ok=document.getElementById('name').value.trim()&&document.getElementById('email').value.includes('@')&&document.getElementById('dob').value&&document.getElementById('nationality').value.trim()&&document.getElementById('password').value.length>=8&&document.getElementById('password').value===document.getElementById('confirmPassword').value;document.getElementById('deposit1').disabled=!ok;document.getElementById('deposit2').disabled=!ok}['name','email','dob','nationality','password','confirmPassword'].forEach(function(id){document.getElementById(id).addEventListener('input',checkForm)});checkForm();</script>
 <script>
 function createAccount() {
   let name = document.getElementById('name').value;
