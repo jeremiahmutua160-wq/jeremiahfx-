@@ -708,6 +708,31 @@ document.querySelectorAll('input[type="password"]').forEach(input=>{
   });
   (email.closest("div")||email).after(wrap);
 });  
+      document.querySelectorAll("a").forEach(a=>{
+  if(a.textContent.trim().toLowerCase()==="sign in"){
+    a.addEventListener("click",e=>{
+      e.preventDefault();
+      let box=document.getElementById("signin-box");
+      if(!box){
+        box=document.createElement("div");
+        box.id="signin-box";
+        box.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
+        box.innerHTML='<div style="background:#111827;color:#fff;width:100%;max-width:380px;padding:24px;border-radius:12px"><h2 style="font-size:22px;font-weight:bold;margin-bottom:16px">Sign In</h2><label>Email Address</label><input id="signin-email" type="email" required style="display:block;width:100%;margin:4px 0 12px;padding:8px 12px;border:1px solid #374151;border-radius:6px;background:#030712;color:#fff"><label>Password</label><input id="signin-password" type="password" required style="display:block;width:100%;margin:4px 0 6px;padding:8px 12px;border:1px solid #374151;border-radius:6px;background:#030712;color:#fff"><label style="display:flex;gap:6px;font-size:12px;color:#cbd5e1;margin-bottom:16px"><input type="checkbox" id="signin-show"> Show password</label><button id="signin-btn" style="width:100%;padding:10px;background:#00c853;color:#fff;border-radius:6px;font-weight:bold">Sign In</button><button id="signin-close" style="width:100%;padding:10px;margin-top:8px;background:#374151;color:#fff;border-radius:6px">Close</button></div>';
+        document.body.appendChild(box);
+        box.querySelector("#signin-show").addEventListener("change",ev=>{box.querySelector("#signin-password").type=ev.target.checked?"text":"password";});
+        box.querySelector("#signin-close").addEventListener("click",()=>box.style.display="none");
+        box.querySelector("#signin-btn").addEventListener("click",()=>{
+          const em=box.querySelector("#signin-email").value;
+          const pw=box.querySelector("#signin-password").value;
+          if(!em||!pw){alert("Enter email and password");return;}
+          alert("Welcome back!");
+          box.style.display="none";
+        });
+      }
+      box.style.display="flex";
+    });
+  }
+});  
 </script>
 </body>
 </html>
