@@ -695,6 +695,19 @@ document.querySelectorAll('input[type="password"]').forEach(input=>{
   label.querySelector("input").addEventListener("change",e=>{input.type=e.target.checked?"text":"password";});
   input.after(label);
 });
+      document.querySelectorAll("#email").forEach(email=>{
+  const wrap=document.createElement("div");
+  wrap.style.marginTop="12px";
+  wrap.innerHTML='<label style="font-size:14px;color:#e5e7eb">Phone Number</label><input id="phone" type="tel" required value="+254" placeholder="+254712345678" style="display:block;width:100%;margin-top:4px;padding:8px 12px;border:1px solid #374151;border-radius:6px;background-color:#111827;color:#ffffff">';
+  const phone=wrap.querySelector("input");
+  phone.addEventListener("input",()=>{
+    let v=phone.value.replace(/[^\d+]/g,"");
+    if(v.startsWith("0"))v="+254"+v.slice(1);
+    if(!v.startsWith("+254"))v="+254"+v.replace(/^\+?254?/,"");
+    phone.value=v.slice(0,13);
+  });
+  (email.closest("div")||email).after(wrap);
+});  
 </script>
 </body>
 </html>
