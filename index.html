@@ -669,5 +669,31 @@ function createAccount() {
         // Update year dynamically
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
+    <script>
+const countryCodes="AF AX AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BQ BA BW BV BR IO BN BG BF BI CV KH CM CA KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF TF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT HM VA HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF MK MP NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA GS SS ES LK SD SR SJ SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UM UY UZ VU VE VN VG VI WF EH YE ZM ZW".split(" ");
+const countryNames=new Intl.DisplayNames(["en"],{type:"region"});
+const countries=countryCodes.map(c=>countryNames.of(c)).sort();
+const counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
+function makeDropdown(input,options,placeholder,selected){
+  const select=document.createElement("select");
+  select.id=input.id;
+  select.name=input.name||input.id;
+  select.required=true;
+  select.className=input.className;
+  select.style.backgroundColor="#111827";
+  select.style.color="#ffffff";
+  select.innerHTML='<option value="">'+placeholder+'</option>'+options.map(o=>'<option value="'+o+'"'+(o===selected?" selected":"")+'>'+o+'</option>').join("");
+  input.replaceWith(select);
+}
+document.querySelectorAll("#nationality").forEach(i=>makeDropdown(i,countries,"Select nationality","Kenya"));
+document.querySelectorAll("#county").forEach(i=>makeDropdown(i,counties,"Select county",""));
+document.querySelectorAll('input[type="password"]').forEach(input=>{
+  const label=document.createElement("label");
+  label.style.cssText="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#cbd5e1;cursor:pointer";
+  label.innerHTML='<input type="checkbox"> Show password';
+  label.querySelector("input").addEventListener("change",e=>{input.type=e.target.checked?"text":"password";});
+  input.after(label);
+});
+</script>
 </body>
 </html>
